@@ -65,7 +65,7 @@ export function StreamHero({ children, slider, tilesLabel, tiles }: StreamHeroPr
           return;
         }
         const small = window.matchMedia("(max-width: 979px)").matches;
-        const handle = createStream(canvasElement, small ? 7000 : 16000);
+        const handle = createStream(canvasElement, small ? 10000 : 26000);
         stream.current = handle;
         handle.setOrder(0.5);
         observer.observe(hostElement);
