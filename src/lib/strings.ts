@@ -443,7 +443,7 @@ export const people: Person[] = [
     name: "Alistair McLean",
     initials: "AM",
     role: "Data science and engineering lead",
-    body: "Data scientist, lead engineer and architect. An avid builder and data enthusiast.",
+    body: "Data scientist, lead engineer and architect. An avid builder and data enthusiast, he builds data platforms, machine learning pipelines and language model applications across cloud providers. Databricks certified in data engineering and generative AI.",
     portrait: "/people/alistair-mclean.jpg",
     linkedin: "https://www.linkedin.com/in/al-mclean/",
     group: "team",

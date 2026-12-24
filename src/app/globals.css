@@ -513,12 +513,11 @@ img { max-width: 100%; }
 .aside-link { margin-top: 28px; }
 
 .people { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
-.person { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .2s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.person { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; padding: 20px; background: var(--accent-soft); border: 1px solid transparent; border-radius: var(--radius); transition: border-color .2s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
 .person:hover { border-color: var(--accent); transform: translateY(-2px); }
-.person[data-group="advisers"] { background: var(--accent-soft); border-color: transparent; }
 .person__face { width: 96px; height: 96px; border-radius: var(--radius); object-fit: cover; background: var(--warm); display: block; }
 .person__face--initials { display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: -0.02em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); }
-.person[data-group="advisers"] .person__face--initials { background: var(--surface); }
+.person .person__face--initials { background: var(--surface); }
 .person__say { display: grid; gap: 6px; }
 .person__say h3 { font-size: 21px; }
 .person__role { font-weight: 600; color: var(--ink); }
