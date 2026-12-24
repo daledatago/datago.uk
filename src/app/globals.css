@@ -553,3 +553,4 @@ img { max-width: 100%; }
 .section--tight { padding-top: clamp(28px, 4vw, 48px); }
 .page-head:has(+ .section--tight) { padding-bottom: clamp(24px, 3vw, 36px); }
 .section--tight .section__head { margin-bottom: 24px; }
+.page-head__facts { margin-top: 16px; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; letter-spacing: 0.04em; color: var(--muted); }

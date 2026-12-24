@@ -35,7 +35,15 @@ export default function AboutPage() {
         crumb={aboutPage.eyebrow}
         eyebrow={aboutPage.eyebrow}
         title={aboutPage.heading}
-      />
+      >
+        <p className="page-head__facts">
+          {site.legalName}
+          <span aria-hidden="true"> · </span>
+          {aboutPage.registered} {site.legal.registeredIn}
+          <span aria-hidden="true"> · </span>
+          {aboutPage.company.facts[1].label} {site.legal.companyNumber}
+        </p>
+      </PageHead>
 
       <section aria-labelledby="people-h" className="section section--warm band section--tight" id="people">
         <div className="shell">

@@ -370,6 +370,7 @@ export const aboutPage = {
   /* The browser tab and search title. The page's own heading says who we are. */
   title: "About DataGo",
   heading: "A UK data and AI consultancy, and the maker of Bridgly.",
+  registered: "Registered in",
   body: "A UK data and AI consultancy, and the maker of Bridgly.",
   /* The owner's overarching message, word for word. */
   belief:
