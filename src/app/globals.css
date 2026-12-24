@@ -7,22 +7,22 @@
  */
 :root,
 [data-theme="light"] {
-  --bg: #f6f7f9;
+  --bg: #f4f6fb;
   --surface: #ffffff;
   --surface-2: #eef1f5;
-  --ink: #0b1220;
+  --ink: #0a1530;
   --muted: #465166;
   --line: #d5dbe5;
   --line-strong: #6b7689;
-  --brand: #1f4e8e;
+  --brand: #1f7a5c;
   --brand-ink: #ffffff;
-  --brand-soft: #e6eef9;
+  --brand-soft: #e2efea;
   --signal: #2f6feb;
   --lattice: #c3ccd9;
-  --accent: #2c6b63;
-  --accent-soft: #e2efec;
-  --warm: #f3eee6;
-  --warm-line: #e2d9ca;
+  --accent: #1f7a5c;
+  --accent-soft: #e2efea;
+  --warm: #ffffff;
+  --warm-line: #d5dbe5;
   --confirm-bg: #fff1cc;
   --confirm-ink: #5c3f00;
   --confirm-line: #b98900;
@@ -32,7 +32,7 @@
   --hold: #7a4b00;
   --stop: #a3261f;
   --error: #a3261f;
-  --focus: #0b1220;
+  --focus: #0a1530;
   --focus-inner: #ffffff;
   --display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --body: var(--font-public-sans), "Helvetica Neue", Arial, sans-serif;
@@ -44,22 +44,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #090e18;
-    --surface: #101826;
-    --surface-2: #162133;
+    --bg: #070e22;
+    --surface: #0f1b3d;
+    --surface-2: #14285c;
     --ink: #e9edf4;
     --muted: #a7b2c5;
-    --line: #26334a;
+    --line: #2a3f73;
     --line-strong: #7f8ca3;
-    --brand: #8ab6ff;
-    --brand-ink: #08101f;
-    --brand-soft: #14233d;
+    --brand: #7fd0b0;
+    --brand-ink: #06231a;
+    --brand-soft: #12302b;
     --signal: #6ea2ff;
     --lattice: #2a3852;
-    --accent: #7fd0c2;
+    --accent: #7fd0b0;
     --accent-soft: #12302b;
-    --warm: #14171c;
-    --warm-line: #2a2f38;
+    --warm: #0f1b3d;
+    --warm-line: #2a3f73;
     --confirm-bg: #3a2c05;
     --confirm-ink: #ffdc8f;
     --confirm-line: #c79a2a;
@@ -76,22 +76,22 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #090e18;
-  --surface: #101826;
-  --surface-2: #162133;
+  --bg: #070e22;
+  --surface: #0f1b3d;
+  --surface-2: #14285c;
   --ink: #e9edf4;
   --muted: #a7b2c5;
-  --line: #26334a;
+  --line: #2a3f73;
   --line-strong: #7f8ca3;
-  --brand: #8ab6ff;
-  --brand-ink: #08101f;
-  --brand-soft: #14233d;
+  --brand: #7fd0b0;
+  --brand-ink: #06231a;
+  --brand-soft: #12302b;
   --signal: #6ea2ff;
   --lattice: #2a3852;
-  --accent: #7fd0c2;
+  --accent: #7fd0b0;
   --accent-soft: #12302b;
-  --warm: #14171c;
-  --warm-line: #2a2f38;
+  --warm: #0f1b3d;
+  --warm-line: #2a3f73;
   --confirm-bg: #3a2c05;
   --confirm-ink: #ffdc8f;
   --confirm-line: #c79a2a;

@@ -194,29 +194,16 @@ export const home = {
     body: "We help organisations put AI to work on data they can trust. Built securely, run properly, explained in plain words.",
     secondary: { label: "See what we do", href: "/#work" },
   },
-  /* The four steps under the hero. Choosing one moves the 3D field to that stage; they also play in turn. */
-  story: {
-    label: "From scattered data to AI you can run",
-    cue: "How it comes together",
-    pause: "Pause",
-    play: "Play",
-    chapters: [
-      {
-        name: "Trusted data",
-        body: "Scattered sources, connected and checked once.",
-      },
-      {
-        name: "A secure platform",
-        body: "Built to grow with you, with security designed in.",
-      },
-      {
-        name: "AI built in",
-        body: "Assistants, agents and search, working on data you trust.",
-      },
-      {
-        name: "Run in production",
-        body: "Controls built in, a person in the loop, a service that is looked after.",
-      },
+  /* The band of points in the hero: a slider and five tiles. Tiles run left to right along the band, from the ground up. */
+  stream: {
+    slider: { from: "Scattered", to: "Trusted", label: "From scattered data to trusted data" },
+    tilesLabel: "Five kinds of work",
+    tiles: [
+      { n: "01", name: "Data platforms", line: "Sources connected, quality checked." },
+      { n: "02", name: "Secure delivery", line: "Runs in your environment, behind your sign-on." },
+      { n: "03", name: "Governance", line: "Controls built in, and a record you can check." },
+      { n: "04", name: "Analytics", line: "One agreed set of figures." },
+      { n: "05", name: "Practical AI", line: "Answers that show their sources." },
     ],
   },
   work: {
