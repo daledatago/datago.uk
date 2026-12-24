@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/lib/strings";
+import { people, site } from "@/lib/strings";
 
 type ChangeFrequency =
   | "always"
@@ -314,6 +314,8 @@ export function rootJsonLd() {
           "data platforms and integration",
           "secure production delivery",
         ],
+        sameAs: site.sameAs,
+        founder: { "@id": `${site.url}/about#${people[0].slug}` },
         brand: {
           "@id": bridglyId,
         },
@@ -321,6 +323,16 @@ export function rootJsonLd() {
           "@id": bridglyId,
         },
       },
+      ...people.map((person) => ({
+        "@type": "Person",
+        "@id": `${site.url}/about#${person.slug}`,
+        name: person.name,
+        jobTitle: person.role,
+        description: person.body,
+        sameAs: [person.linkedin],
+        ...(person.portrait ? { image: absoluteUrl(person.portrait) } : {}),
+        ...(person.group === "team" ? { worksFor: { "@id": datagoId } } : {}),
+      })),
       {
         "@type": "WebSite",
         "@id": websiteId,

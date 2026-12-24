@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useCallback, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { useField } from "./use-field";
 
 type HeroStageProps = {
@@ -9,90 +9,106 @@ type HeroStageProps = {
   chapters: { name: string; body: string }[];
   label: string;
   cue: string;
+  pause: string;
+  play: string;
 };
 
-/** Where each chapter begins, as scroll progress through the stage. Before the first, the hero copy shows. */
-const CHAPTER_AT = [0.14, 0.36, 0.6, 0.82];
+/** How far the field has assembled at each step: clusters, a lattice, its layers, the whole. */
+const STEP_AT = [0.16, 0.44, 0.72, 1];
+/** How long each step shows while the steps play in turn. */
+const STEP_MS = 4200;
 
 /**
- * The home hero and its scroll story. On a wide screen the stage pins while
- * the visitor scrolls: the field assembles from separate clusters into one
- * lattice, and the copy on the left changes chapter by chapter. On a small
- * screen, with reduced motion or without WebGL, nothing pins: the chapters
- * are an ordinary numbered list under the field.
+ * The home hero. One screen: the message on the left, the field on the
+ * right, and four steps beneath. The steps play in turn and the field
+ * assembles with them; choosing a step, or Pause, stops the turn-taking.
+ * Every step's words are on the page at all times, so nothing depends on
+ * motion, on WebGL or on JavaScript.
  */
-export function HeroStage({ children, poster, chapters, label, cue }: HeroStageProps) {
+export function HeroStage({ children, poster, chapters, label, cue, pause, play }: HeroStageProps) {
   const stage = useRef<HTMLElement>(null);
-  const fieldBox = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [chapter, setChapter] = useState(-1);
+  const value = useRef(STEP_AT[0]);
+  const [step, setStep] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
-  const progress = useCallback(() => {
-    const element = stage.current;
-    const box = fieldBox.current;
-    if (!element || !box) {
-      return 0;
+  const progress = useCallback(() => value.current, []);
+  const { state, field } = useField(stage, canvas, { mode: "assemble", progress });
+
+  useEffect(() => {
+    value.current = STEP_AT[step];
+    field.current?.setProgress(value.current);
+    stage.current?.style.setProperty("--p", String(value.current));
+  }, [step, field, state]);
+
+  /* Play only when motion is welcome, and only once the page has hydrated. */
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const start = window.setTimeout(() => setPlaying(true), 0);
+      return () => window.clearTimeout(start);
     }
-    const viewport = window.innerHeight;
-    const rect = element.getBoundingClientRect();
-    const travel = rect.height - viewport;
-    if (travel > viewport * 0.5) {
-      /* Pinned: progress is how far the stage has scrolled through its own height. */
-      return Math.min(1, Math.max(0, (68 - rect.top) / (travel + 68)));
-    }
-    const field = box.getBoundingClientRect();
-    return Math.min(1, Math.max(0, (viewport * 0.92 - field.top) / (viewport * 0.72)));
   }, []);
 
-  const onProgress = useCallback((value: number) => {
-    stage.current?.style.setProperty("--p", value.toFixed(3));
-    let index = -1;
-    CHAPTER_AT.forEach((at, i) => {
-      if (value >= at) {
-        index = i;
+  useEffect(() => {
+    if (!playing) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      if (!document.hidden) {
+        setStep((current) => (current + 1) % STEP_AT.length);
       }
-    });
-    setChapter(index);
-  }, []);
+    }, STEP_MS);
+    return () => window.clearInterval(timer);
+  }, [playing]);
 
-  const { state } = useField(stage, canvas, { mode: "assemble", progress, onProgress });
+  const choose = (index: number) => {
+    setPlaying(false);
+    setStep(index);
+  };
 
   return (
     <section
       className="stage"
-      data-chapter={chapter}
       data-field={state}
+      data-playing={playing ? "" : undefined}
       id="top"
       ref={stage}
     >
       <div className="stage__pin">
         <div className="shell stage__copy">{children}</div>
-        <div aria-hidden="true" className="stage__field" ref={fieldBox}>
+        <div aria-hidden="true" className="stage__field">
           {poster}
           <canvas ref={canvas} />
         </div>
         <div className="shell stage__story">
+          <div className="stage__bar">
+            <p className="label" id="stage-steps">
+              {cue}
+            </p>
+            <button
+              aria-pressed={!playing}
+              className="stage__toggle"
+              onClick={() => setPlaying((current) => !current)}
+              type="button"
+            >
+              {playing ? pause : play}
+            </button>
+          </div>
           <ol aria-label={label} className="stage__chapters">
             {chapters.map((item, index) => (
-              <li
-                aria-current={index === chapter ? "step" : undefined}
-                data-done={index < chapter ? "" : undefined}
-                key={item.name}
-              >
-                <span className="stage__n">{`0${index + 1} / 0${chapters.length}`}</span>
-                <p className="stage__name">{item.name}</p>
-                <p className="stage__body">{item.body}</p>
+              <li data-on={index === step ? "" : undefined} key={item.name}>
+                <button
+                  aria-current={index === step ? "step" : undefined}
+                  onClick={() => choose(index)}
+                  type="button"
+                >
+                  <span className="stage__n">{`0${index + 1}`}</span>
+                  <span className="stage__name">{item.name}</span>
+                  <span className="stage__body">{item.body}</span>
+                </button>
               </li>
             ))}
           </ol>
-        </div>
-        <div aria-hidden="true" className="shell stage__rail">
-          <span className="stage__cue">{cue}</span>
-          <span className="stage__track">
-            {chapters.map((item) => (
-              <i key={item.name} />
-            ))}
-          </span>
         </div>
       </div>
     </section>

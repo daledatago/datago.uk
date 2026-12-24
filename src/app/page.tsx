@@ -8,6 +8,7 @@ import { LayerStack } from "@/components/immersive/layer-stack";
 import { Tilt } from "@/components/immersive/tilt";
 import { JsonLdScript } from "@/components/json-ld-script";
 import { OutcomeDemo } from "@/components/outcome-demo";
+import { PeopleBand } from "@/components/people";
 import { pageJsonLd } from "@/lib/metadata";
 import { contact, home, services, site, ui } from "@/lib/strings";
 
@@ -31,6 +32,8 @@ export default function Home() {
         chapters={home.story.chapters}
         cue={home.story.cue}
         label={home.story.label}
+        pause={home.story.pause}
+        play={home.story.play}
         poster={<FieldPoster />}
       >
         <p className="eyebrow">{home.hero.eyebrow}</p>
@@ -93,6 +96,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PeopleBand />
 
       <section aria-labelledby="how-h" className="section band" id="how">
         <div className="shell">
