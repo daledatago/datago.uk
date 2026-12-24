@@ -4,6 +4,7 @@ import { Arrow } from "@/components/arrow";
 import { FieldPoster } from "@/components/immersive/field-poster";
 import { ServicesExplorer } from "@/components/immersive/services-explorer";
 import { JsonLdScript } from "@/components/json-ld-script";
+import { ServiceGlyph } from "@/components/service-glyph";
 import { PageHead } from "@/components/page-head";
 import { pageJsonLd, routeMetadata } from "@/lib/metadata";
 import { services, servicesPage, site, ui } from "@/lib/strings";
@@ -47,6 +48,7 @@ export default function ServicesPage() {
             id={service.slug}
             key={service.slug}
           >
+            <ServiceGlyph slug={service.slug} />
             <h2
               className="panel__kicker"
               data-reveal={index === 0 ? undefined : ""}

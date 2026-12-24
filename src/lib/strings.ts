@@ -8,6 +8,9 @@
  * - Nothing is claimed that is not established: no track record, no target
  *   market, no accreditations or listings. An unknown is left out, not shown.
  * - Bridgly is described only with the approved claims in `site.bridgly`.
+ * - People (owner, 24 December 2026): a person is named only with words and a
+ *   portrait that person has agreed. `confirmed: false` marks words that are
+ *   still a draft; the site must not be published while any entry is false.
  */
 
 export const site = {
@@ -17,19 +20,25 @@ export const site = {
   email: "dale.harrison@datago.uk",
   tagline: "AI, built on trusted data.",
   description:
-    "DataGo is a UK data and AI consultancy. We bring trusted data foundations, practical governance and AI together to help organisations make better decisions and improve how they work.",
+    "DataGo is a UK data and AI consultancy. We help organisations put AI to work on data they can trust, and we build Bridgly, which keeps AI agents within your rules.",
   assets: {
     hero: "/assets/datago-operating-intelligence.jpg",
   },
+  /* Other places the company is listed. Search engines read these as the same organisation. */
+  sameAs: [
+    "https://www.linkedin.com/company/datago-uk/",
+    "https://www.crunchbase.com/organization/datago-f014",
+    "https://github.com/agents-and-pencils",
+  ],
   bridgly: {
     name: "Bridgly",
     url: "https://bridgly.ai",
     urlLabel: "bridgly.ai",
     tag: "A DataGo product",
-    line: "People decide. Agents act within the rules you sign. Bridgly proves both.",
+    line: "Your AI agents work within your rules. Your people stay in charge. Bridgly keeps the record to show it.",
     claims: [
       "It turns your organisation's standards into rules that a named person signs.",
-      "It enforces them where agents act: at each enforcement point you connect, an agent's action goes ahead, is held for a person, or is stopped.",
+      "It enforces them where agents act: at each enforcement point you connect, an agent's action goes ahead, waits for a person, or is stopped.",
       "It keeps a record that proves each decision: the rule, the clauses it serves, the version in force and who signed it.",
     ],
     cta: "Visit bridgly.ai",
@@ -97,9 +106,9 @@ export const services: Service[] = [
     name: "Practical AI applications",
     short: "Practical AI",
     outcome: "People ask in plain words and get answers that show their sources.",
-    how: "AI enablement and development: assistants and agents, search and retrieval, and decision support, built into the tools people already use.",
+    how: "Assistants, agents, search and decision support, built into the tools people already use.",
     problem:
-      "The organisation already knows the answer. Nobody can find it, and the AI pilot never became something people rely on.",
+      "The organisation already knows the answer, and nobody can find it.",
     changes: [
       "One place to ask, across everything a person is allowed to see.",
       "Every answer shows where it came from, and says so when the sources fall short.",
@@ -115,7 +124,7 @@ export const services: Service[] = [
     outcome: "One agreed set of figures, ready when a decision is due.",
     how: "Shared definitions, reusable datasets and reporting that people can question.",
     problem:
-      "Every report gives a different number, and the time goes on reconciling spreadsheets instead of deciding.",
+      "Every report gives a different number.",
     changes: [
       "Each measure is defined once and used everywhere.",
       "Figures trace back to the records they came from.",
@@ -131,7 +140,7 @@ export const services: Service[] = [
     outcome: "AI and data you can trust and explain, with controls built in.",
     how: "Access controls, human review and a clear record, designed in from the start.",
     problem:
-      "Nobody can say with confidence what the data means, who may see it, or why the AI gave the answer it did.",
+      "Nobody can say who may see the data, or why the AI gave that answer.",
     changes: [
       "Each dataset and each use of AI is documented, so its purpose is clear.",
       "People see only what they are allowed to see.",
@@ -145,9 +154,9 @@ export const services: Service[] = [
     name: "Data platforms and integration",
     short: "Data platforms",
     outcome: "Systems connected, quality checked, data ready to use.",
-    how: "Scalable, secure platforms, pipelines and data models, sized to the need and ready for AI.",
+    how: "Secure platforms, pipelines and data models, sized to the need and ready for AI.",
     problem:
-      "Systems do not talk to each other. Joining them is manual, slow and different every time.",
+      "Systems do not talk to each other, and joining them is manual every time.",
     changes: [
       "Sources are connected once and kept up to date.",
       "Quality is measured, not assumed.",
@@ -182,43 +191,32 @@ export const home = {
     /* The owner's line, sharpened to lead with AI. The full sentence is on the About page. */
     titleLines: ["AI, built on"],
     titleEmphasis: "trusted data.",
-    body: "We build secure, scalable data platforms with AI at the core, so organisations make better decisions and improve how they work.",
+    body: "We help organisations put AI to work on data they can trust. Built securely, run properly, explained in plain words.",
     secondary: { label: "See what we do", href: "/#work" },
   },
-  /* The scroll story. The 3D field shows each chapter as the visitor scrolls. */
-  story: {
-    label: "From a trusted data foundation to AI run in production",
-    cue: "Scroll",
-    chapters: [
-      {
-        name: "A trusted data foundation.",
-        body: "Scattered sources, connected, checked and modelled once.",
-      },
-      {
-        name: "A secure, scalable platform.",
-        body: "Built to grow with you, with security designed in.",
-      },
-      {
-        name: "AI built in from the start.",
-        body: "Assistants, agents, search and decision support, working on data you trust.",
-      },
-      {
-        name: "Governed, and run in production.",
-        body: "Controls built in, a person in the loop, and a service that is monitored and improved.",
-      },
+  /* The band of points in the hero: a slider and five tiles. Tiles run left to right along the band, from the ground up. */
+  stream: {
+    slider: { from: "Scattered", to: "Trusted", label: "From scattered data to trusted data" },
+    tilesLabel: "Five kinds of work",
+    tiles: [
+      { n: "01", name: "Data platforms", line: "Sources connected, quality checked." },
+      { n: "02", name: "Secure delivery", line: "Runs in your environment, behind your sign-on." },
+      { n: "03", name: "Governance", line: "Controls built in, and a record you can check." },
+      { n: "04", name: "Analytics", line: "One agreed set of figures." },
+      { n: "05", name: "Practical AI", line: "Answers that show their sources." },
     ],
   },
   work: {
     eyebrow: "What we do",
-    title: "Five layers. One system.",
-    lede: "AI leads. The data platform, security and governance beneath it are what make it work.",
+    title: "Five kinds of work. One system.",
+    lede: "AI is what people see. The data, security and governance underneath are what make it work.",
     tabsLabel: "The five kinds of work",
     labels: { outcome: "The outcome", how: "How" },
     more: "More on this",
     all: { label: "All five in detail", href: "/services" },
     tech: {
       title: "Outcome first, technology second.",
-      body: "We choose technology to fit the need, including what you already run. We work with Azure, AWS, Databricks and Microsoft Fabric.",
+      body: "We choose technology to fit the need, including what you already run: Azure, AWS, Databricks and Microsoft Fabric.",
     },
   },
   how: {
@@ -227,21 +225,21 @@ export const home = {
     steps: [
       {
         name: "Discover",
-        body: "A short discovery and assessment: what you need, what you have, and what stands in the way.",
+        body: "A short look at what you need, what you have, and what stands in the way.",
       },
       {
         name: "Build",
-        body: "Phased and iterative, secure by design. Something working early, then widened.",
+        body: "Something working early, then widened in phases. Secure from the first day.",
       },
       {
         name: "Run",
-        body: "Handed over to your team, or operated with you: monitored, optimised and improved.",
+        body: "Handed over to your team or run with you, and kept improving.",
       },
     ],
   },
   product: {
     eyebrow: "Our product",
-    lede: "Bridgly governs AI agents.",
+    lede: "Bridgly is our own software. It governs AI agents, and it has its own site.",
     demoNote: "An illustration of the three outcomes. It is not the product interface.",
     demoLabel: "Choose an outcome",
     options: [
@@ -253,8 +251,8 @@ export const home = {
       },
       {
         key: "hold",
-        label: "Held for a person",
-        title: "The action is held for a person.",
+        label: "Waits for a person",
+        title: "The action waits for a person.",
         body: "The rule says a person must decide. The agent waits.",
       },
       {
@@ -370,7 +368,7 @@ export const contact = {
 export const aboutPage = {
   eyebrow: "About",
   title: "About DataGo",
-  body: "DataGo is a UK data and AI consultancy.",
+  body: "A UK data and AI consultancy, and the maker of Bridgly.",
   /* The owner's overarching message, word for word. */
   belief:
     "We bring trusted data foundations, practical governance and AI together to help organisations make better decisions and improve how they work.",
@@ -383,8 +381,18 @@ export const aboutPage = {
     },
     product: {
       title: "Our own software",
-      body: "Bridgly governs AI agents. It has its own site.",
+      body: site.bridgly.line,
     },
+  },
+  people: {
+    eyebrow: "People",
+    title: "The people you will work with",
+    lede: "A small, senior team. The people you meet are the people who do the work.",
+    homeTitle: "A small, senior team",
+    homeLede: "The people you meet are the people who do the work.",
+    homeLink: { label: "About the team", href: "/about#people" },
+    linkedin: "LinkedIn",
+    groups: { team: "Team", advisers: "Adviser" },
   },
   company: {
     title: "The company",
@@ -396,6 +404,74 @@ export const aboutPage = {
     ],
   },
 };
+
+/* ------------------------------------------------------------------ */
+/* People                                                              */
+/*                                                                     */
+/* Owner's ask, 24 December 2026. Each entry needs the person's own    */
+/* agreement to the words and the portrait before the site is          */
+/* published; `confirmed` records it. A missing portrait shows the     */
+/* person's initials, never a stock picture.                           */
+/* ------------------------------------------------------------------ */
+
+export type Person = {
+  slug: string;
+  name: string;
+  initials: string;
+  role: string;
+  body: string;
+  linkedin: string;
+  portrait?: string;
+  group: "team" | "advisers";
+  confirmed: boolean;
+};
+
+export const people: Person[] = [
+  {
+    slug: "dale-harrison",
+    name: "Dale Harrison",
+    initials: "DH",
+    role: "Founder",
+    body: "More than 20 years in AI and technology at global scale, previously at Microsoft and Ernst & Young. Leads DataGo's consulting work and its product, Bridgly.",
+    linkedin: "https://www.linkedin.com/in/dale-harrison-60043735/",
+    portrait: "/people/dale-harrison.jpg",
+    group: "team",
+    confirmed: true,
+  },
+  {
+    slug: "alistair-mclean",
+    name: "Alistair McLean",
+    initials: "AM",
+    role: "Data science and engineering lead",
+    body: "Data scientist, lead engineer and architect. An avid builder and data enthusiast, he builds data platforms, machine learning pipelines and language model applications across cloud providers. Databricks certified in data engineering and generative AI.",
+    portrait: "/people/alistair-mclean.jpg",
+    linkedin: "https://www.linkedin.com/in/al-mclean/",
+    group: "team",
+    confirmed: false,
+  },
+  {
+    slug: "david-savanyu",
+    name: "David Savanyu",
+    initials: "DS",
+    role: "Cyber security lead",
+    body: "Leads cyber security and secure infrastructure. Previously Principal Consultant at Accenture.",
+    portrait: "/people/david-savanyu.jpg",
+    linkedin: "https://www.linkedin.com/in/david-savanyu-3b2922b8/",
+    group: "team",
+    confirmed: false,
+  },
+  {
+    slug: "alice-penn",
+    name: "Dr Alice Penn",
+    initials: "AP",
+    role: "Adviser, healthcare",
+    body: "Medical doctor. Previously in healthcare corporate finance at PwC, working with large organisations on strategy and deals.",
+    linkedin: "https://www.linkedin.com/in/dralicepenn/",
+    portrait: "/people/alice-penn.jpg",
+    group: "advisers",
+    confirmed: false,
+  },
+];
 
 export const accessibilityPage = {
   eyebrow: "Accessibility",

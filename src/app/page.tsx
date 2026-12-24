@@ -3,11 +3,12 @@ import { Arrow } from "@/components/arrow";
 import { ContactSection } from "@/components/contact-section";
 import { CredentialsBand } from "@/components/credentials-band";
 import { FieldPoster } from "@/components/immersive/field-poster";
-import { HeroStage } from "@/components/immersive/hero-stage";
+import { StreamHero } from "@/components/immersive/stream-hero";
 import { LayerStack } from "@/components/immersive/layer-stack";
 import { Tilt } from "@/components/immersive/tilt";
 import { JsonLdScript } from "@/components/json-ld-script";
 import { OutcomeDemo } from "@/components/outcome-demo";
+import { PeopleBand } from "@/components/people";
 import { pageJsonLd } from "@/lib/metadata";
 import { contact, home, services, site, ui } from "@/lib/strings";
 
@@ -27,11 +28,10 @@ export default function Home() {
         })}
       />
 
-      <HeroStage
-        chapters={home.story.chapters}
-        cue={home.story.cue}
-        label={home.story.label}
-        poster={<FieldPoster />}
+      <StreamHero
+        slider={home.stream.slider}
+        tiles={home.stream.tiles}
+        tilesLabel={home.stream.tilesLabel}
       >
         <p className="eyebrow">{home.hero.eyebrow}</p>
         <h1 className="display">
@@ -53,7 +53,7 @@ export default function Home() {
             {home.hero.secondary.label}
           </Link>
         </div>
-      </HeroStage>
+      </StreamHero>
 
       <section aria-labelledby="work-h" className="section section--alt band" id="work">
         <div className="shell">
@@ -93,6 +93,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PeopleBand />
 
       <section aria-labelledby="how-h" className="section band" id="how">
         <div className="shell">

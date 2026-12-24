@@ -2,7 +2,8 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl, PUBLIC_SEARCH_ROUTES } from "@/lib/metadata";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date("2026-11-16T00:00:00.000Z");
+  /* The day the site was built, so a deploy with changes tells search engines so. */
+  const lastModified = new Date();
 
   return PUBLIC_SEARCH_ROUTES.filter((route) => route.inSitemap !== false).map(
     (route) => ({

@@ -5,6 +5,7 @@ import { CredentialsBand } from "@/components/credentials-band";
 import { Tilt } from "@/components/immersive/tilt";
 import { JsonLdScript } from "@/components/json-ld-script";
 import { PageHead } from "@/components/page-head";
+import { PeopleGrid } from "@/components/people";
 import { pageJsonLd, routeMetadata } from "@/lib/metadata";
 import { aboutPage, site, ui } from "@/lib/strings";
 
@@ -41,6 +42,19 @@ export default function AboutPage() {
           <p className="belief" data-reveal="">
             {aboutPage.belief}
           </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="people-h" className="section section--warm band" id="people">
+        <div className="shell">
+          <div className="section__head" data-reveal="">
+            <p className="eyebrow">{aboutPage.people.eyebrow}</p>
+            <h2 className="headline" id="people-h">
+              {aboutPage.people.title}
+            </h2>
+            <p className="lede">{aboutPage.people.lede}</p>
+          </div>
+          <PeopleGrid />
         </div>
       </section>
 

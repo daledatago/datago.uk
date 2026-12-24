@@ -7,18 +7,22 @@
  */
 :root,
 [data-theme="light"] {
-  --bg: #f6f7f9;
+  --bg: #f4f6fb;
   --surface: #ffffff;
   --surface-2: #eef1f5;
-  --ink: #0b1220;
+  --ink: #0a1530;
   --muted: #465166;
   --line: #d5dbe5;
   --line-strong: #6b7689;
-  --brand: #1f4e8e;
+  --brand: #1f7a5c;
   --brand-ink: #ffffff;
-  --brand-soft: #e6eef9;
+  --brand-soft: #e2efea;
   --signal: #2f6feb;
   --lattice: #c3ccd9;
+  --accent: #1f7a5c;
+  --accent-soft: #e2efea;
+  --warm: #ffffff;
+  --warm-line: #d5dbe5;
   --confirm-bg: #fff1cc;
   --confirm-ink: #5c3f00;
   --confirm-line: #b98900;
@@ -28,7 +32,7 @@
   --hold: #7a4b00;
   --stop: #a3261f;
   --error: #a3261f;
-  --focus: #0b1220;
+  --focus: #0a1530;
   --focus-inner: #ffffff;
   --display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --body: var(--font-public-sans), "Helvetica Neue", Arial, sans-serif;
@@ -40,18 +44,22 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #090e18;
-    --surface: #101826;
-    --surface-2: #162133;
+    --bg: #070e22;
+    --surface: #0f1b3d;
+    --surface-2: #14285c;
     --ink: #e9edf4;
     --muted: #a7b2c5;
-    --line: #26334a;
+    --line: #2a3f73;
     --line-strong: #7f8ca3;
-    --brand: #8ab6ff;
-    --brand-ink: #08101f;
-    --brand-soft: #14233d;
+    --brand: #7fd0b0;
+    --brand-ink: #06231a;
+    --brand-soft: #12302b;
     --signal: #6ea2ff;
     --lattice: #2a3852;
+    --accent: #7fd0b0;
+    --accent-soft: #12302b;
+    --warm: #0f1b3d;
+    --warm-line: #2a3f73;
     --confirm-bg: #3a2c05;
     --confirm-ink: #ffdc8f;
     --confirm-line: #c79a2a;
@@ -68,18 +76,22 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #090e18;
-  --surface: #101826;
-  --surface-2: #162133;
+  --bg: #070e22;
+  --surface: #0f1b3d;
+  --surface-2: #14285c;
   --ink: #e9edf4;
   --muted: #a7b2c5;
-  --line: #26334a;
+  --line: #2a3f73;
   --line-strong: #7f8ca3;
-  --brand: #8ab6ff;
-  --brand-ink: #08101f;
-  --brand-soft: #14233d;
+  --brand: #7fd0b0;
+  --brand-ink: #06231a;
+  --brand-soft: #12302b;
   --signal: #6ea2ff;
   --lattice: #2a3852;
+  --accent: #7fd0b0;
+  --accent-soft: #12302b;
+  --warm: #0f1b3d;
+  --warm-line: #2a3f73;
   --confirm-bg: #3a2c05;
   --confirm-ink: #ffdc8f;
   --confirm-line: #c79a2a;
@@ -127,7 +139,7 @@ body {
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
 .logo svg { flex: none; }
 .site .datago-mark__sq-1 { fill: var(--ink); }
-.site .datago-mark__sq-2 { fill: var(--ink); fill-opacity: .5; }
+.site .datago-mark__sq-2 { fill: var(--accent); }
 .nav { display: none; }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; text-decoration: none; color: var(--muted); font-weight: 500; font-size: 15px; border-radius: var(--radius); }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }
@@ -494,3 +506,45 @@ img { max-width: 100%; }
 .contact__aside h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
 .page-head > .shell + .shell { margin-top: 16px; }
 .form { align-content: start; align-self: start; }
+
+/* ---- Facelift, 24 December 2026: a second colour, people, a picture for each kind of work ---- */
+.eyebrow::before { background: var(--accent); }
+.section--warm { background: var(--warm); border-block: 1px solid var(--warm-line); }
+.aside-link { margin-top: 28px; }
+
+.people { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
+.person { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; padding: 20px; background: var(--accent-soft); border: 1px solid transparent; border-radius: var(--radius); transition: border-color .2s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
+.person:hover { border-color: var(--accent); transform: translateY(-2px); }
+.person__face { width: 96px; height: 96px; box-sizing: border-box; padding: 4px; border: 1px solid #aab4c3; border-radius: var(--radius); object-fit: cover; background: var(--surface); display: block; }
+.person__face--initials { display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: -0.02em; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--line); }
+.person .person__face--initials { background: var(--surface); }
+.person__say { display: grid; gap: 6px; }
+.person__say h3 { font-size: 21px; }
+.person__role { font-weight: 600; color: var(--ink); }
+.person__say p { font-size: 15px; color: var(--muted); }
+.person__say .label { font-size: 13px; color: var(--accent); }
+.person__say .person__role { color: var(--ink); }
+.person .textlink { color: var(--ink); font-weight: 600; }
+@media (min-width: 720px) { .people { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .person { grid-template-columns: 128px 1fr; padding: 24px; } .person__face { width: 128px; height: 128px; } }
+
+.faces { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.faces li { display: flex; align-items: center; gap: 16px; }
+.faces .person__face { width: 72px; height: 72px; flex: 0 0 auto; }
+.faces .person__face--initials { font-size: 22px; background: var(--surface); }
+.faces span { display: grid; gap: 2px; }
+.faces b { font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; }
+.faces small { font-size: 14px; color: var(--muted); }
+@media (min-width: 720px) { .faces { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .faces { grid-template-columns: repeat(4, 1fr); } .faces li { flex-direction: column; align-items: flex-start; } .faces .person__face { width: 112px; height: 112px; } }
+
+.glyph { width: 120px; height: 64px; display: block; margin-bottom: 16px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.glyph .g-line { stroke: var(--line-strong); }
+.glyph .g-soft { stroke: var(--line); }
+.glyph .g-ink { stroke: var(--ink); }
+.glyph .g-accent { stroke: var(--accent); }
+.glyph .g-fill { fill: var(--accent-soft); stroke: var(--accent); }
+.glyph .g-dot { fill: var(--accent); stroke: none; }
+.panel:hover .glyph .g-accent { stroke-dasharray: 6 4; animation: glyph-flow 1.2s linear infinite; }
+@keyframes glyph-flow { to { stroke-dashoffset: -20; } }
+@media (prefers-reduced-motion: reduce) { .panel:hover .glyph .g-accent { animation: none; stroke-dasharray: none; } .person:hover { transform: none; } }
