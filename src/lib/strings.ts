@@ -367,7 +367,9 @@ export const contact = {
 
 export const aboutPage = {
   eyebrow: "About",
+  /* The browser tab and search title. The page's own heading says who we are. */
   title: "About DataGo",
+  heading: "A UK data and AI consultancy, and the maker of Bridgly.",
   body: "A UK data and AI consultancy, and the maker of Bridgly.",
   /* The owner's overarching message, word for word. */
   belief:
@@ -439,6 +441,17 @@ export const people: Person[] = [
     confirmed: true,
   },
   {
+    slug: "alice-penn",
+    name: "Dr Alice Penn",
+    initials: "AP",
+    role: "Adviser, healthcare",
+    body: "Medical doctor. Previously in healthcare corporate finance at PwC, working with large organisations on strategy and deals.",
+    linkedin: "https://www.linkedin.com/in/dralicepenn/",
+    portrait: "/people/alice-penn.jpg",
+    group: "advisers",
+    confirmed: false,
+  },
+  {
     slug: "alistair-mclean",
     name: "Alistair McLean",
     initials: "AM",
@@ -458,17 +471,6 @@ export const people: Person[] = [
     portrait: "/people/david-savanyu.jpg",
     linkedin: "https://www.linkedin.com/in/david-savanyu-3b2922b8/",
     group: "team",
-    confirmed: false,
-  },
-  {
-    slug: "alice-penn",
-    name: "Dr Alice Penn",
-    initials: "AP",
-    role: "Adviser, healthcare",
-    body: "Medical doctor. Previously in healthcare corporate finance at PwC, working with large organisations on strategy and deals.",
-    linkedin: "https://www.linkedin.com/in/dralicepenn/",
-    portrait: "/people/alice-penn.jpg",
-    group: "advisers",
     confirmed: false,
   },
 ];

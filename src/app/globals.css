@@ -548,3 +548,8 @@ img { max-width: 100%; }
 .panel:hover .glyph .g-accent { stroke-dasharray: 6 4; animation: glyph-flow 1.2s linear infinite; }
 @keyframes glyph-flow { to { stroke-dashoffset: -20; } }
 @media (prefers-reduced-motion: reduce) { .panel:hover .glyph .g-accent { animation: none; stroke-dasharray: none; } .person:hover { transform: none; } }
+
+/* A section that follows the page head closely, so its content is in the first screen. */
+.section--tight { padding-top: clamp(28px, 4vw, 48px); }
+.page-head:has(+ .section--tight) { padding-bottom: clamp(24px, 3vw, 36px); }
+.section--tight .section__head { margin-bottom: 24px; }
