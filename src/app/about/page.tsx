@@ -31,25 +31,25 @@ export default function AboutPage() {
       />
 
       <PageHead
-        body={aboutPage.body}
+        body={aboutPage.belief}
         crumb={aboutPage.eyebrow}
         eyebrow={aboutPage.eyebrow}
-        title={aboutPage.title}
-      />
+        title={aboutPage.heading}
+      >
+        <p className="page-head__facts">
+          {site.legalName}
+          <span aria-hidden="true"> · </span>
+          {aboutPage.registered} {site.legal.registeredIn}
+          <span aria-hidden="true"> · </span>
+          {aboutPage.company.facts[1].label} {site.legal.companyNumber}
+        </p>
+      </PageHead>
 
-      <section className="section section--alt band">
-        <div className="shell">
-          <p className="belief" data-reveal="">
-            {aboutPage.belief}
-          </p>
-        </div>
-      </section>
-
-      <section aria-labelledby="people-h" className="section section--warm band" id="people">
+      <section aria-labelledby="people-h" className="section section--warm band section--tight" id="people">
         <div className="shell">
           <div className="section__head" data-reveal="">
             <p className="eyebrow">{aboutPage.people.eyebrow}</p>
-            <h2 className="headline" id="people-h">
+            <h2 id="people-h">
               {aboutPage.people.title}
             </h2>
             <p className="lede">{aboutPage.people.lede}</p>
