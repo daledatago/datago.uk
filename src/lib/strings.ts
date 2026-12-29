@@ -309,8 +309,8 @@ export const servicesPage = {
 /* ------------------------------------------------------------------ */
 /* AI readiness and training                                           */
 /*                                                                     */
-/* Owner's ask, 29 December 2026: small assessments for councils and   */
-/* public bodies, led by him in person, then training. The page says   */
+/* Owner's ask, 29 December 2026: light assessments for councils and   */
+/* public bodies, led by Dale in person, then training. The page says  */
 /* who the service is for. It claims no past council work, no          */
 /* benchmark of our own and no endorsement by Microsoft or AWS. The    */
 /* price is not shown until the owner decides to publish it.           */
@@ -321,35 +321,35 @@ export const readiness = {
   name: "AI readiness and training",
   eyebrow: "AI readiness",
   title: "Know where AI will help, and what to fix first.",
-  body: "A short, fixed-price assessment for councils and public bodies, led in person by our founder, Dale Harrison. Then training for the people who will use AI.",
+  body: "A light, fixed-price assessment for councils and public bodies, led in person by our founder, Dale Harrison. Then an introduction to AI for your leaders and staff.",
   outcome: {
     title: "What you have at the end",
     items: [
-      "A rating for each of seven areas, with the evidence behind it.",
-      "A shortlist of three to five uses of AI, scored on value, readiness and risk.",
-      "A 90-day plan, with a named owner for each action.",
-      "A list of what to leave alone for now, and why.",
+      "A rating for each of seven areas, with one next step.",
+      "A shortlist of up to three uses of AI to try first.",
+      "A one-page plan for the next 90 days.",
+      "A short list of what to leave alone for now, and why.",
     ],
   },
   how: {
     eyebrow: "How it runs",
-    title: "About five weeks, in four stages.",
+    title: "About three weeks, in four short steps.",
     steps: [
       {
-        name: "Agree",
-        body: "We meet your sponsor and settle the scope, the people to meet and the documents to read.",
+        name: "Prepare",
+        body: "One call to settle the scope, then a short questionnaire so our time with you is spent talking.",
       },
       {
         name: "Listen",
-        body: "We talk to leaders, service teams, IT, data and information governance, and run workshops on where AI could help.",
+        body: "Up to six short conversations across leadership, services, IT and information governance, and one workshop on where AI could help.",
       },
       {
         name: "Assess",
-        body: "We check what we heard against your policies, data and systems, then rate each area.",
+        body: "We rate each area from what we heard and a few key documents, then pick the uses that look most promising.",
       },
       {
         name: "Decide",
-        body: "We present the findings to your leadership and agree what happens first.",
+        body: "We present a short report to your leadership and agree what happens first.",
       },
     ],
   },
@@ -384,19 +384,19 @@ export const readiness = {
   },
   differ: {
     eyebrow: "How we differ",
-    title: "A conversation, backed by evidence.",
+    title: "Light, personal and practical.",
     items: [
       {
         name: "A senior person in the room",
-        body: "Dale runs the interviews, writes the report and presents it. Your staff talk to a person, never to a bot.",
+        body: "Dale leads the conversations and presents the findings. Your staff talk to a person, never to a bot.",
       },
       {
         name: "Advice from people who build",
         body: "We design and build data platforms and AI, so the plan covers what it takes to run them.",
       },
       {
-        name: "Evidence behind every rating",
-        body: "Each rating points to a document, a system or a conversation, so you can check it.",
+        name: "Only as deep as you need",
+        body: "This is a readiness check, not an audit. If something needs a closer look, we say so and you decide.",
       },
       {
         name: "Our interests declared",
@@ -406,29 +406,24 @@ export const readiness = {
   },
   training: {
     eyebrow: "Training",
-    title: "Then we train your people, in person.",
-    lede: "Small groups, working on their own tasks with the tools you have approved.",
+    title: "Then an introduction to AI, in person.",
+    lede: "One day on site, using the tools you have approved.",
     sessions: [
       {
         name: "Leadership briefing",
-        meta: "Half a day",
+        meta: "90 minutes",
         body: "For directors, heads of service and councillors. What to ask of an AI proposal, and who is accountable for it.",
       },
       {
-        name: "Working sessions",
+        name: "Introduction for staff",
         meta: "Half a day, up to 15 people",
-        body: "For staff. Use AI on a real task, check the answer, and know what never to paste in.",
-      },
-      {
-        name: "Follow-up clinic",
-        meta: "Two hours, about a month later",
-        body: "For the same staff. Bring what did not work and leave with it fixed.",
+        body: "Use AI on a real task, check the answer, and know what never to paste in.",
       },
     ],
   },
   after: {
-    title: "When you are ready to build.",
-    body: "Delivery is a separate decision, and yours to make. If you want us for it, these are the five kinds of work we do.",
+    title: "What can follow.",
+    body: "More training, a closer look at one area, or building something. Each is a separate decision, and yours to make.",
     link: { label: "What we do", href: "/services" },
   },
   cta: {
@@ -445,12 +440,12 @@ export const startHere = {
   items: [
     {
       name: "AI readiness assessment",
-      body: "For councils and public bodies. About five weeks, fixed price, led in person. You get a shortlist of uses and a 90-day plan.",
+      body: "For councils and public bodies. About three weeks, fixed price, led in person. You get a shortlist of uses and a 90-day plan.",
       link: { label: "How the assessment works", href: readiness.path },
     },
     {
       name: "AI training",
-      body: "For leaders and staff, in small groups. People practise on their own work and learn how to check the answer.",
+      body: "An introduction for leaders and staff, in one day on site. People practise on a real task and learn how to check the answer.",
       link: { label: "See the training", href: `${readiness.path}#training` },
     },
   ],

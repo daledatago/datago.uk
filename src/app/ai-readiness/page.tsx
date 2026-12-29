@@ -141,7 +141,7 @@ export default function ReadinessPage() {
             </h2>
             <p className="lede">{training.lede}</p>
           </div>
-          <div className="cards3">
+          <div className="duo">
             {training.sessions.map((session) => (
               <div className="tile" data-reveal="" key={session.name}>
                 <h3>{session.name}</h3>

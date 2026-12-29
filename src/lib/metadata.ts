@@ -64,7 +64,7 @@ export const PUBLIC_SEARCH_ROUTES: readonly SearchRoute[] = [
     path: "/ai-readiness",
     title: "AI readiness assessment and training",
     description:
-      "A short, fixed-price AI readiness assessment for councils and public bodies, led in person, followed by AI training for leaders and staff.",
+      "A light, fixed-price AI readiness assessment for councils and public bodies, led in person, followed by an introduction to AI for leaders and staff.",
     priority: 0.9,
     changeFrequency: "monthly",
     index: true,
