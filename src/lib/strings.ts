@@ -175,7 +175,7 @@ export const services: Service[] = [
     problem: "The prototype worked. The dependable service never arrived.",
     changes: [
       "It runs inside your environment, behind your sign-on and permissions.",
-      "It is tested and monitored before anyone depends on it.",
+      "It is tested, monitored and ready for many users before anyone depends on it.",
       "Your team gets the documentation and training to run it.",
     ],
   },
@@ -327,6 +327,7 @@ export const readiness = {
     items: [
       "A rating for each of seven areas, with one next step.",
       "A shortlist of up to three uses of AI to try first.",
+      "An outline design for the strongest use, based on the systems you have now.",
       "A one-page plan for the next 90 days.",
       "A short list of what to leave alone for now, and why.",
     ],
@@ -341,11 +342,11 @@ export const readiness = {
       },
       {
         name: "Listen",
-        body: "Up to six short conversations across leadership, services, IT and information governance, and one workshop on where AI could help.",
+        body: "Up to six short conversations across leadership, services, IT and information governance, and one workshop where staff say where AI could help.",
       },
       {
         name: "Assess",
-        body: "We rate each area from what we heard and a few key documents, then pick the uses that look most promising.",
+        body: "We rate each area from what we heard and a few key documents, then check the best uses against what it takes to run them.",
       },
       {
         name: "Decide",
@@ -382,6 +383,22 @@ export const readiness = {
       body: "We draw on Microsoft's AI Readiness Assessment, the AWS Well-Architected lenses for generative and responsible AI, and the UK government's AI Playbook. The assessment is our own, and none of them endorses it.",
     },
   },
+  production: {
+    eyebrow: "Past the prototype",
+    title: "A prototype is quick. A service people can rely on takes design.",
+    lede: "Quick prototypes are rarely secure, or ready for many users, and that can put your data at risk. We ask five questions of every use on your shortlist, and of any prototype you already have.",
+    items: [
+      { name: "Users and access", question: "Can many people use it at once, each seeing only what they should?" },
+      { name: "Security and data", question: "Where does the data go, and what would a breach expose?" },
+      { name: "Scale and cost", question: "Will it cope when everyone uses it, and what will that cost?" },
+      { name: "Fit", question: "Does it work with the systems and sign-in you already have?" },
+      { name: "Support", question: "Who fixes it, updates it and checks its answers?" },
+    ],
+    note: {
+      title: "What the assessment covers.",
+      body: "A one-page outline design for the strongest use, and a list of gaps for the others. Full design and build are follow-up work.",
+    },
+  },
   differ: {
     eyebrow: "How we differ",
     title: "Light, personal and practical.",
@@ -392,7 +409,7 @@ export const readiness = {
       },
       {
         name: "Advice from people who build",
-        body: "We design and build data platforms and AI, so the plan covers what it takes to run them.",
+        body: "We design and build data platforms and AI, so we know what it takes to run them for everyone.",
       },
       {
         name: "Only as deep as you need",
@@ -407,7 +424,7 @@ export const readiness = {
   training: {
     eyebrow: "Training",
     title: "Then an introduction to AI, in person.",
-    lede: "One day on site, using the tools you have approved.",
+    lede: "Staff help choose the uses in the workshop. Then they learn on the day, using the tools you have approved.",
     sessions: [
       {
         name: "Leadership briefing",
@@ -419,11 +436,16 @@ export const readiness = {
         meta: "Half a day, up to 15 people",
         body: "Use AI on a real task, check the answer, and know what never to paste in.",
       },
+      {
+        name: "A champion in each team",
+        meta: "Named in your 90-day plan",
+        body: "Someone who took part, helps colleagues use AI well and reports back what works and what does not.",
+      },
     ],
   },
   after: {
     title: "What can follow.",
-    body: "More training, a closer look at one area, or building something. Each is a separate decision, and yours to make.",
+    body: "More training, a full design, or making a prototype ready for everyone to use. Each is a separate decision, and yours to make.",
     link: { label: "What we do", href: "/services" },
   },
   cta: {
@@ -440,7 +462,7 @@ export const startHere = {
   items: [
     {
       name: "AI readiness assessment",
-      body: "For councils and public bodies. About three weeks, fixed price, led in person. You get a shortlist of uses and a 90-day plan.",
+      body: "For councils and public bodies. About three weeks, fixed price, led in person. You get a shortlist of uses, an outline design for the strongest one and a 90-day plan.",
       link: { label: "How the assessment works", href: readiness.path },
     },
     {

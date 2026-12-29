@@ -11,7 +11,7 @@ export const metadata: Metadata = routeMetadata(readiness.path);
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function ReadinessPage() {
-  const { outcome, how, areas, differ, training, after, cta } = readiness;
+  const { outcome, how, areas, production, differ, training, after, cta } = readiness;
 
   return (
     <>
@@ -107,7 +107,32 @@ export default function ReadinessPage() {
         </div>
       </section>
 
-      <section aria-labelledby="differ-h" className="section band" id="differ">
+      <section aria-labelledby="production-h" className="section band" id="production">
+        <div className="shell">
+          <div className="section__head" data-reveal="">
+            <p className="eyebrow">{production.eyebrow}</p>
+            <h2 className="headline" id="production-h">
+              {production.title}
+            </h2>
+            <p className="lede">{production.lede}</p>
+          </div>
+          <dl className="spec" data-reveal="">
+            {production.items.map((item) => (
+              <div key={item.name}>
+                <dt>{item.name}</dt>
+                <dd>{item.question}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="aside-line" data-reveal="">
+            <p>
+              <b>{production.note.title}</b> {production.note.body}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="differ-h" className="section section--alt band" id="differ">
         <div className="shell">
           <div className="section__head" data-reveal="">
             <p className="eyebrow">{differ.eyebrow}</p>
@@ -130,7 +155,7 @@ export default function ReadinessPage() {
 
       <section
         aria-labelledby="training-h"
-        className="section section--warm band"
+        className="section band"
         id="training"
       >
         <div className="shell">
@@ -141,7 +166,7 @@ export default function ReadinessPage() {
             </h2>
             <p className="lede">{training.lede}</p>
           </div>
-          <div className="duo">
+          <div className="cards3">
             {training.sessions.map((session) => (
               <div className="tile" data-reveal="" key={session.name}>
                 <h3>{session.name}</h3>
@@ -161,7 +186,7 @@ export default function ReadinessPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cta-h" className="section band">
+      <section aria-labelledby="cta-h" className="section section--alt band">
         <div className="shell cta-band" data-reveal="">
           <h2 className="headline" id="cta-h">
             {cta.title}
