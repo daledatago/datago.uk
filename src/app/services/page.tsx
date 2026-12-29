@@ -4,6 +4,7 @@ import { Arrow } from "@/components/arrow";
 import { FieldPoster } from "@/components/immersive/field-poster";
 import { ServicesExplorer } from "@/components/immersive/services-explorer";
 import { JsonLdScript } from "@/components/json-ld-script";
+import { StartHere } from "@/components/start-here";
 import { ServiceGlyph } from "@/components/service-glyph";
 import { PageHead } from "@/components/page-head";
 import { pageJsonLd, routeMetadata } from "@/lib/metadata";
@@ -34,6 +35,8 @@ export default function ServicesPage() {
         eyebrow={servicesPage.eyebrow}
         title={servicesPage.title}
       />
+
+      <StartHere />
 
       <ServicesExplorer
         captions={services.map((service) => servicesPage.layerCaption(service.n, service.short))}

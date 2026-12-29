@@ -5,8 +5,9 @@
  * - Outcome first, technology second. Technology is named only as tools we
  *   work with. The one partnership statement is the entry in `credentials`,
  *   shown as written; no tier, and nothing about it anywhere else.
- * - Nothing is claimed that is not established: no track record, no target
- *   market, no accreditations or listings. An unknown is left out, not shown.
+ * - Nothing is claimed that is not established: no track record, no
+ *   accreditations or listings. Councils and public bodies are named as who
+ *   the AI readiness service is for (owner, 29 December 2026), never as clients. An unknown is left out, not shown.
  * - Bridgly is described only with the approved claims in `site.bridgly`.
  * - People (owner, 24 December 2026): a person is named only with words and a
  *   portrait that person has agreed. `confirmed: false` marks words that are
@@ -174,7 +175,7 @@ export const services: Service[] = [
     problem: "The prototype worked. The dependable service never arrived.",
     changes: [
       "It runs inside your environment, behind your sign-on and permissions.",
-      "It is tested and monitored before anyone depends on it.",
+      "It is tested, monitored and ready for many users before anyone depends on it.",
       "Your team gets the documentation and training to run it.",
     ],
   },
@@ -229,7 +230,7 @@ export const home = {
       },
       {
         name: "Build",
-        body: "Something working early, then widened in phases. Secure from the first day.",
+        body: "Something working early, from tested building blocks, then widened in phases. Secure from the first day.",
       },
       {
         name: "Run",
@@ -303,6 +304,196 @@ export const servicesPage = {
     title: "Tell us the problem you are trying to solve.",
     lede: "A few lines is enough to start.",
   },
+};
+
+/* ------------------------------------------------------------------ */
+/* AI readiness and training                                           */
+/*                                                                     */
+/* Owner's ask, 29 December 2026: light assessments for councils and   */
+/* public bodies, led by Dale in person, then training. The page says  */
+/* who the service is for. It claims no past council work, no          */
+/* benchmark of our own and no endorsement by Microsoft or AWS. The    */
+/* price is not shown until the owner decides to publish it.           */
+/* ------------------------------------------------------------------ */
+
+export const readiness = {
+  path: "/ai-readiness",
+  name: "AI readiness and training",
+  eyebrow: "AI readiness",
+  title: "Know where AI will help, and what to fix first.",
+  body: "A light, fixed-price assessment for councils and public bodies, led in person by our founder, Dale Harrison. Then an introduction to AI for your leaders and staff.",
+  outcome: {
+    title: "What you have at the end",
+    items: [
+      "A rating for each of seven areas, with one next step.",
+      "A one-page picture of your systems: where the data sits, who can reach it and what you already own.",
+      "A shortlist of up to three uses of AI to try first.",
+      "An outline design for the strongest use, based on the systems you have now.",
+      "A one-page plan for the next 90 days.",
+      "A short list of what to leave alone for now, and why.",
+    ],
+  },
+  how: {
+    eyebrow: "How it runs",
+    title: "About three weeks, in four short steps.",
+    steps: [
+      {
+        name: "Prepare",
+        body: "One call to settle the scope, then a short questionnaire so our time with you is spent talking.",
+      },
+      {
+        name: "Listen",
+        body: "Up to six short conversations across leadership, services, IT and information governance. One steps through your main systems. Then a workshop where staff say where AI could help.",
+      },
+      {
+        name: "Assess",
+        body: "We rate each area from what we heard and a few key documents, then check the best uses against what it takes to run them.",
+      },
+      {
+        name: "Decide",
+        body: "We present a short report to your leadership and agree what happens first.",
+      },
+    ],
+  },
+  areas: {
+    eyebrow: "What we look for",
+    title: "Seven areas, one plain question each.",
+    items: [
+      { name: "Purpose and leadership", question: "What is AI for here, and who owns it?" },
+      { name: "Uses and value", question: "Which few uses would help residents or staff most?" },
+      { name: "Data", question: "Where is it, is it good enough, and are you allowed to use it?" },
+      {
+        name: "Governance and assurance",
+        question: "Who approves a use of AI, who checks it, and what is recorded?",
+      },
+      {
+        name: "Security and suppliers",
+        question: "Where is your security boundary, and what AI is already in use inside it?",
+      },
+      {
+        name: "Technology and running it",
+        question: "What do you already own, can it support AI, and who keeps it working?",
+      },
+      {
+        name: "People and skills",
+        question: "Do staff know what they may use, and how to check the answer?",
+      },
+    ],
+    basis: {
+      title: "Built on published guidance.",
+      body: "We draw on Microsoft's AI Readiness Assessment, the AWS Well-Architected lenses for generative and responsible AI, and the UK government's AI Playbook. The assessment is our own, and none of them endorses it.",
+    },
+  },
+  production: {
+    eyebrow: "Past the prototype",
+    title: "A prototype is quick. A service people can rely on takes design.",
+    lede: "Quick prototypes are rarely secure, or ready for many users, and that can put your data at risk. We ask five questions of every use on your shortlist, and of any prototype you already have.",
+    items: [
+      { name: "Users and access", question: "Can many people use it at once, each seeing only what they should?" },
+      { name: "Security and data", question: "Where does the data go, and what would a breach expose?" },
+      { name: "Scale and cost", question: "Will it cope when everyone uses it, and what will that cost?" },
+      { name: "Fit", question: "Does it work with the systems and sign-in you already have?" },
+      { name: "Support", question: "Who fixes it, updates it and checks its answers?" },
+    ],
+    note: {
+      title: "What the assessment covers.",
+      body: "A one-page outline design for the strongest use, and a list of gaps for the others. Full design and build are follow-up work.",
+    },
+  },
+  differ: {
+    eyebrow: "How we differ",
+    title: "Light, personal and practical.",
+    items: [
+      {
+        name: "A senior person in the room",
+        body: "Dale leads the conversations and presents the findings. Your staff talk to a person, never to a bot.",
+      },
+      {
+        name: "Advice from people who build",
+        body: "We design and build data platforms and AI, so we know what it takes to run them for everyone.",
+      },
+      {
+        name: "Only as deep as you need",
+        body: "This is a readiness check, not an audit. If something needs a closer look, we say so and you decide.",
+      },
+      {
+        name: "Our interests declared",
+        body: "We make our own product, Bridgly, and we favour platforms we know well. The report sets out what you need, so any supplier can act on it.",
+      },
+    ],
+  },
+  training: {
+    eyebrow: "Training",
+    title: "Then an introduction to AI, in person.",
+    lede: "Staff help choose the uses in the workshop. Then they learn on the day, using the tools you have approved.",
+    sessions: [
+      {
+        name: "Leadership briefing",
+        meta: "90 minutes",
+        body: "For directors, heads of service and councillors. What to ask of an AI proposal, and who is accountable for it.",
+      },
+      {
+        name: "Introduction for staff",
+        meta: "Half a day, up to 15 people",
+        body: "Use AI on a real task, check the answer, and know what never to paste in.",
+      },
+      {
+        name: "A champion in each team",
+        meta: "Named in your 90-day plan",
+        body: "Someone who took part, helps colleagues use AI well and reports back what works and what does not.",
+      },
+    ],
+  },
+  faster: {
+    eyebrow: "Faster delivery",
+    title: "When you build, start from what already works.",
+    items: [
+      {
+        name: "Ready-made building blocks",
+        body: "We start from tested templates that Microsoft and Databricks publish, and set them up to your rules.",
+      },
+      {
+        name: "Published frameworks",
+        body: "Designs follow the Cloud Adoption and Well-Architected Frameworks for your cloud, so security and cost are settled early.",
+      },
+      {
+        name: "Open connections",
+        body: "Where it fits, AI reaches your systems through Model Context Protocol (MCP), an open standard, within the permissions you set.",
+      },
+      {
+        name: "The platform you have",
+        body: "Databricks, Microsoft Fabric, Azure or AWS. We look first at what you already own.",
+      },
+    ],
+  },
+  after: {
+    title: "What can follow.",
+    body: "More training, a full design, or making a prototype ready for everyone to use. Each is a separate decision, and yours to make.",
+    link: { label: "What we do", href: "/services" },
+  },
+  cta: {
+    title: "Tell us where you are with AI.",
+    lede: "A few lines is enough. The first conversation is with Dale.",
+  },
+};
+
+/* The two ways in, shown on Home and at the top of the services page. */
+export const startHere = {
+  eyebrow: "Where to start",
+  title: "Not sure where AI fits yet?",
+  lede: "Start small, with a person who will listen before recommending anything.",
+  items: [
+    {
+      name: "AI readiness assessment",
+      body: "For councils and public bodies. About three weeks, fixed price, led in person. You get a shortlist of uses, an outline design for the strongest one and a 90-day plan.",
+      link: { label: "How the assessment works", href: readiness.path },
+    },
+    {
+      name: "AI training",
+      body: "An introduction for leaders and staff, in one day on site. People practise on a real task and learn how to check the answer.",
+      link: { label: "See the training", href: `${readiness.path}#training` },
+    },
+  ],
 };
 
 /* ------------------------------------------------------------------ */
@@ -726,10 +917,13 @@ export const footer = {
     {
       title: "What we do",
       label: "What we do",
-      links: services.map((service) => ({
-        href: `/services#${service.slug}`,
-        label: service.name
-      })),
+      links: [
+        { href: readiness.path, label: readiness.name },
+        ...services.map((service) => ({
+          href: `/services#${service.slug}`,
+          label: service.name,
+        })),
+      ],
     },
     {
       title: "Company",

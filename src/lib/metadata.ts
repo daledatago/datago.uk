@@ -32,6 +32,9 @@ export const SEARCH_KEYWORDS = [
   "data governance and assurance",
   "data platforms and integration",
   "secure production delivery",
+  "AI readiness assessment",
+  "AI maturity assessment for councils",
+  "AI training for councils",
   "Bridgly",
 ];
 
@@ -52,6 +55,16 @@ export const PUBLIC_SEARCH_ROUTES: readonly SearchRoute[] = [
     title: "What we do",
     description:
       "Five kinds of work: practical AI applications, analytics and decision support, governance and assurance, data platforms and integration, and secure production delivery.",
+    priority: 0.9,
+    changeFrequency: "monthly",
+    index: true,
+    inSitemap: true,
+  },
+  {
+    path: "/ai-readiness",
+    title: "AI readiness assessment and training",
+    description:
+      "A light, fixed-price AI readiness assessment for councils and public bodies, led in person, followed by an introduction to AI for leaders and staff.",
     priority: 0.9,
     changeFrequency: "monthly",
     index: true,
@@ -313,6 +326,8 @@ export function rootJsonLd() {
           "data governance and assurance",
           "data platforms and integration",
           "secure production delivery",
+          "AI readiness assessment",
+          "AI training",
         ],
         sameAs: site.sameAs,
         founder: { "@id": `${site.url}/about#${people[0].slug}` },

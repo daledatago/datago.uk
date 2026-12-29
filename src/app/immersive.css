@@ -92,13 +92,13 @@
 .stream__in { position: relative; display: flex; flex-direction: column; min-height: min(calc(100svh - 69px), 900px); padding-bottom: 32px; }
 .stream__copy::before { content: ""; position: absolute; inset: 8% -12%; z-index: -1; pointer-events: none; background: radial-gradient(closest-side, rgba(10,21,48,.9) 0%, rgba(10,21,48,.72) 55%, rgba(10,21,48,0) 100%); }
 .stream__copy { position: relative; z-index: 0; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 22px; padding: 56px 0 36px; }
-.stream__copy .eyebrow { color: var(--muted); letter-spacing: .1em; }
+.stream__copy .eyebrow { color: var(--muted); }
 .stream__copy .display { margin: 0; font-size: clamp(48px, 8.4vw, 128px); line-height: .94; letter-spacing: -0.04em; }
 .stream__copy .display em { color: #7fd0b0; }
 .stream__copy .stage__lede { margin: 0; font-size: clamp(19px, 1.6vw, 22px); line-height: 1.45; color: #d5def2; max-width: 27em; }
 .stream__copy .hero__cta { margin-top: 4px; justify-content: center; }
 .stream__copy .btn--ghost { background: rgba(10,21,48,.5); }
-.stream__slider { display: none; align-self: center; width: min(420px, 100%); font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.stream__slider { display: none; align-self: center; width: min(420px, 100%); font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; color: var(--muted); }
 .stream[data-live] .stream__slider { display: grid; }
 .stream__slider > span { display: flex; justify-content: space-between; }
 .stream__slider > span > span:last-child { color: #7fd0b0; }
@@ -146,7 +146,7 @@
 .lstack__tabs button[aria-selected="true"] .lstack__n { color: var(--brand); }
 .lstack__panel { display: grid; gap: 18px; padding: 8px 0 0; justify-items: start; }
 .lstack__panel[hidden] { display: none; }
-.lstack__kicker { display: flex; gap: 12px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lstack__kicker { display: flex; gap: 12px; font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; color: var(--muted); }
 .lstack__kicker span { color: var(--brand); }
 .lstack__panel h3 { font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.025em; line-height: 1.08; text-wrap: balance; }
 .lstack__how { display: grid; gap: 4px; }
@@ -187,6 +187,9 @@ html:not(.js) .lstack__tabs, html:not(.js) .lstack__viz { display: none; }
   .path li::before { left: 0; top: -5px; }
 }
 
+@media (min-width: 720px) and (max-width: 979px) { .path--4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .path--4 { grid-template-columns: repeat(4, 1fr); } }
+
 /* ---- Bridgly ---- */
 .bridgly { display: grid; gap: 28px; padding: 28px 20px; background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--product); border-radius: var(--radius); }
 .bridgly__say { display: grid; gap: 16px; align-content: start; justify-items: start; }
@@ -211,7 +214,7 @@ html:not(.js) .lstack__tabs, html:not(.js) .lstack__viz { display: none; }
 .svc__side { position: sticky; top: 69px; z-index: 5; margin: 0 -16px; padding: 4px 16px 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
 .svc__field { margin: 0; display: grid; gap: 4px; }
 .svc__view { position: relative; height: 176px; width: 100%; }
-.svc__field figcaption { font-family: var(--mono); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.svc__field figcaption { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; color: var(--muted); text-align: center; }
 .svc__nav { display: none; }
 .panel { display: grid; gap: 20px; align-content: start; padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 300px; }
 .panel:first-child { border-top: 0; }
@@ -282,7 +285,7 @@ html:not(.js) .lstack__tabs, html:not(.js) .lstack__viz { display: none; }
 .creds li { display: grid; gap: 2px; align-content: center; justify-items: start; min-height: 56px; padding: 10px 20px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius); transition: border-color .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
 .creds li img { height: 32px; width: auto; max-width: 100%; object-fit: contain; }
 .creds li b { font-family: var(--display); font-weight: 600; font-size: 18px; letter-spacing: -0.01em; }
-.creds li span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.creds li span { font-family: var(--display); font-weight: 600; font-size: 14px; color: var(--muted); }
 @media (hover: hover) { .creds li:hover { border-color: var(--ink); transform: translateY(-2px); } }
 
 /* Keyboard focus never lands on something still waiting to be revealed, or tight against the edge. */

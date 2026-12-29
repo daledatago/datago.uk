@@ -167,8 +167,9 @@ body {
 .btn--sm { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
 /* Common */
-.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 10px; }
-.eyebrow::before { content: ""; width: 10px; height: 10px; background: var(--brand); flex: none; }
+/* Labels (owner, 29 December 2026): the heading font in sentence case. No small capitals, no
+   monospaced label, no square beside it, and no coloured bar down the left of a box. */
+.eyebrow { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -0.01em; color: var(--muted); }
 .section { padding: 72px 0; border-top: 1px solid var(--line); }
 @media (min-width: 980px) { .section { padding: 112px 0; } }
 .section--alt { background: var(--surface); }
@@ -229,7 +230,7 @@ a.node:hover, a.node.is-hot { border-color: var(--brand); background: var(--bran
 .demo__opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .demo__opts button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); cursor: pointer; font-weight: 500; font-size: 15px; }
 .demo__opts button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.demo__out { display: grid; gap: 4px; font-size: 15px; border-left: 3px solid var(--line-strong); padding-left: 12px; }
+.demo__out { display: grid; gap: 4px; font-size: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
 .demo__out[data-state="ok"] { border-color: var(--ok); } .demo__out[data-state="hold"] { border-color: var(--hold); } .demo__out[data-state="stop"] { border-color: var(--stop); }
 .demo__out b { font-weight: 600; }
 .demo__out span { color: var(--muted); }
@@ -279,7 +280,7 @@ a.node:hover, a.node.is-hot { border-color: var(--brand); background: var(--bran
 .tile { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: grid; gap: 10px; align-content: start; }
 .tile h3 { font-size: 19px; }
 .tile p { font-size: 15px; color: var(--muted); }
-.tile--fact { border-left: 4px solid var(--brand); }
+.tile--fact { background: var(--surface); padding: 24px; box-shadow: 0 1px 2px rgba(10,21,48,.05), 0 12px 28px -14px rgba(10,21,48,.22); }
 .tile--todo { border-style: dashed; border-color: var(--line-strong); }
 
 :where(.site) h4 { font-family: var(--display); font-weight: 600; font-size: 17px; line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
@@ -322,9 +323,9 @@ a.node:hover, a.node.is-hot { border-color: var(--brand); background: var(--bran
 .field .err:empty { display: none; }
 .form__legal { font-size: 14px; color: var(--muted); }
 .form__legal a { color: var(--ink); text-underline-offset: 3px; }
-.form__status { border: 1px solid var(--line-strong); border-left: 4px solid var(--ok); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; }
+.form__status { border: 1px solid var(--ok); border-radius: var(--radius); padding: 14px 16px; font-size: 15px; }
 .form__status[hidden] { display: none; }
-.form__status.is-error { border-left-color: var(--error); }
+.form__status.is-error { border-color: var(--error); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Footer */
@@ -332,7 +333,7 @@ a.node:hover, a.node.is-hot { border-color: var(--brand); background: var(--bran
 .footer__top { display: grid; gap: 32px; }
 @media (min-width: 720px) { .footer__top { grid-template-columns: 1.4fr repeat(3, 1fr); } }
 .footer__brand p { color: var(--muted); font-size: 15px; max-width: 28em; margin-top: 12px; }
-.footer__title { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; font-weight: 400; }
+.footer__title { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; color: var(--muted); margin: 0 0 8px; }
 .footer li a { display: inline-flex; align-items: center; min-height: 36px; font-size: 15px; text-decoration: none; }
 .footer li a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer__legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13px; line-height: 1.6; color: var(--muted); }
@@ -355,7 +356,7 @@ a.node:hover, a.node.is-hot { border-color: var(--brand); background: var(--bran
 .hero h1 em { font-style: normal; color: var(--brand); }
 .note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--line-strong); padding-left: 14px; max-width: 70ch; }
 .note strong { color: var(--ink); }
-.label { font-family: var(--mono); font-weight: 500; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.label { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; color: var(--muted); margin: 0; }
 .textlink { color: var(--ink); font-weight: 600; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Audience switcher */
@@ -426,7 +427,7 @@ a.node:hover, a.node.is-hot { border-color: var(--brand); background: var(--bran
 .sector--plain { border-style: dashed; border-color: var(--line-strong); }
 
 .tile h3 { font-size: 19px; }
-.tile .label { font-size: 13px; }
+.tile .label { font-size: 14px; }
 .section .trust + .sub { margin-top: 48px; }
 
 /* Service page */
@@ -483,7 +484,7 @@ img { max-width: 100%; }
 .related a { display: inline-flex; align-items: center; min-height: 44px; }
 .facts { display: grid; gap: 0; border-top: 1px solid var(--line); margin: 0; }
 .facts > div { display: grid; gap: 4px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.facts dt { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.facts dt { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: -0.005em; color: var(--muted); }
 .facts dd { margin: 0; font-family: var(--display); font-weight: 600; font-size: 19px; }
 @media (min-width: 720px) { .facts { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
 .duo { display: grid; gap: 12px; }
@@ -508,7 +509,6 @@ img { max-width: 100%; }
 .form { align-content: start; align-self: start; }
 
 /* ---- Facelift, 24 December 2026: a second colour, people, a picture for each kind of work ---- */
-.eyebrow::before { background: var(--accent); }
 .section--warm { background: var(--warm); border-block: 1px solid var(--warm-line); }
 .aside-link { margin-top: 28px; }
 
@@ -554,3 +554,5 @@ img { max-width: 100%; }
 .page-head:has(+ .section--tight) { padding-bottom: clamp(24px, 3vw, 36px); }
 .section--tight .section__head { margin-bottom: 24px; }
 .page-head__facts { margin-top: 16px; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; letter-spacing: 0.04em; color: var(--muted); }
+.ticks--lg { font-size: 18px; gap: 14px; align-content: start; }
+.aside-line p { text-wrap: pretty; }

@@ -9,6 +9,7 @@ import { Tilt } from "@/components/immersive/tilt";
 import { JsonLdScript } from "@/components/json-ld-script";
 import { OutcomeDemo } from "@/components/outcome-demo";
 import { PeopleBand } from "@/components/people";
+import { StartHere } from "@/components/start-here";
 import { pageJsonLd } from "@/lib/metadata";
 import { contact, home, services, site, ui } from "@/lib/strings";
 
@@ -93,6 +94,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <StartHere />
 
       <PeopleBand />
 
