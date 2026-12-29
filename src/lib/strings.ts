@@ -230,7 +230,7 @@ export const home = {
       },
       {
         name: "Build",
-        body: "Something working early, then widened in phases. Secure from the first day.",
+        body: "Something working early, from tested building blocks, then widened in phases. Secure from the first day.",
       },
       {
         name: "Run",
@@ -326,6 +326,7 @@ export const readiness = {
     title: "What you have at the end",
     items: [
       "A rating for each of seven areas, with one next step.",
+      "A one-page picture of your systems: where the data sits, who can reach it and what you already own.",
       "A shortlist of up to three uses of AI to try first.",
       "An outline design for the strongest use, based on the systems you have now.",
       "A one-page plan for the next 90 days.",
@@ -342,7 +343,7 @@ export const readiness = {
       },
       {
         name: "Listen",
-        body: "Up to six short conversations across leadership, services, IT and information governance, and one workshop where staff say where AI could help.",
+        body: "Up to six short conversations across leadership, services, IT and information governance. One steps through your main systems. Then a workshop where staff say where AI could help.",
       },
       {
         name: "Assess",
@@ -360,18 +361,18 @@ export const readiness = {
     items: [
       { name: "Purpose and leadership", question: "What is AI for here, and who owns it?" },
       { name: "Uses and value", question: "Which few uses would help residents or staff most?" },
-      { name: "Data", question: "Is the data good enough, and are you allowed to use it?" },
+      { name: "Data", question: "Where is it, is it good enough, and are you allowed to use it?" },
       {
         name: "Governance and assurance",
         question: "Who approves a use of AI, who checks it, and what is recorded?",
       },
       {
         name: "Security and suppliers",
-        question: "What AI is already in use, including inside software you have bought?",
+        question: "Where is your security boundary, and what AI is already in use inside it?",
       },
       {
         name: "Technology and running it",
-        question: "Can your systems support it, at what cost, and who keeps it working?",
+        question: "What do you already own, can it support AI, and who keeps it working?",
       },
       {
         name: "People and skills",
@@ -417,7 +418,7 @@ export const readiness = {
       },
       {
         name: "Our interests declared",
-        body: "We are a Databricks partner and we make Bridgly. The report sets out what you need, so any supplier can act on it.",
+        body: "We make our own product, Bridgly, and we favour platforms we know well. The report sets out what you need, so any supplier can act on it.",
       },
     ],
   },
@@ -440,6 +441,28 @@ export const readiness = {
         name: "A champion in each team",
         meta: "Named in your 90-day plan",
         body: "Someone who took part, helps colleagues use AI well and reports back what works and what does not.",
+      },
+    ],
+  },
+  faster: {
+    eyebrow: "Faster delivery",
+    title: "When you build, start from what already works.",
+    items: [
+      {
+        name: "Ready-made building blocks",
+        body: "We start from tested templates that Microsoft and Databricks publish, and set them up to your rules.",
+      },
+      {
+        name: "Published frameworks",
+        body: "Designs follow the Cloud Adoption and Well-Architected Frameworks for your cloud, so security and cost are settled early.",
+      },
+      {
+        name: "Open connections",
+        body: "Where it fits, AI reaches your systems through Model Context Protocol (MCP), an open standard, within the permissions you set.",
+      },
+      {
+        name: "The platform you have",
+        body: "Databricks, Microsoft Fabric, Azure or AWS. We look first at what you already own.",
       },
     ],
   },

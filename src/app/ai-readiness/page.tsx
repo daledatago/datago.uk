@@ -11,7 +11,7 @@ export const metadata: Metadata = routeMetadata(readiness.path);
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 export default function ReadinessPage() {
-  const { outcome, how, areas, production, differ, training, after, cta } = readiness;
+  const { outcome, how, areas, production, differ, training, faster, after, cta } = readiness;
 
   return (
     <>
@@ -175,6 +175,27 @@ export default function ReadinessPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="faster-h" className="section section--alt band" id="faster">
+        <div className="shell">
+          <div className="section__head" data-reveal="">
+            <p className="eyebrow">{faster.eyebrow}</p>
+            <h2 className="headline" id="faster-h">
+              {faster.title}
+            </h2>
+          </div>
+          <div className="duo">
+            {faster.items.map((item) => (
+              <div data-reveal="" key={item.name}>
+                <div className="tile">
+                  <h3>{item.name}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
           <div className="aside-line" data-reveal="">
             <p>
               <b>{after.title}</b> {after.body}
@@ -186,7 +207,7 @@ export default function ReadinessPage() {
         </div>
       </section>
 
-      <section aria-labelledby="cta-h" className="section section--alt band">
+      <section aria-labelledby="cta-h" className="section band">
         <div className="shell cta-band" data-reveal="">
           <h2 className="headline" id="cta-h">
             {cta.title}
