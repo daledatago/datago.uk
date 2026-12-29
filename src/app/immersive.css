@@ -187,6 +187,9 @@ html:not(.js) .lstack__tabs, html:not(.js) .lstack__viz { display: none; }
   .path li::before { left: 0; top: -5px; }
 }
 
+@media (min-width: 720px) and (max-width: 979px) { .path--4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 980px) { .path--4 { grid-template-columns: repeat(4, 1fr); } }
+
 /* ---- Bridgly ---- */
 .bridgly { display: grid; gap: 28px; padding: 28px 20px; background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--product); border-radius: var(--radius); }
 .bridgly__say { display: grid; gap: 16px; align-content: start; justify-items: start; }

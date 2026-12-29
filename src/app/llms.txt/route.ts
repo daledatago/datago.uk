@@ -1,5 +1,5 @@
 import { PUBLIC_SEARCH_ROUTES } from "@/lib/metadata";
-import { credentials, services, site } from "@/lib/strings";
+import { credentials, readiness, services, site, startHere } from "@/lib/strings";
 
 export const dynamic = "force-static";
 
@@ -13,6 +13,11 @@ ${site.legalName} is a UK data and AI consultancy. It also builds its own produc
 ## What DataGo delivers
 
 ${services.map((service) => `- ${service.name}: ${service.outcome}`).join("\n")}
+
+## Where to start
+
+${startHere.items.map((item) => `- ${item.name}: ${item.body}`).join("\n")}
+- The assessment covers: ${readiness.areas.items.map((area) => area.name.toLowerCase()).join("; ")}.
 
 ## Bridgly
 

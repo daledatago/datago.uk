@@ -6,6 +6,7 @@ Pages:
 
 - Home: the hero message, the structure map, the five focus areas, how we deliver, products and contact
 - One services page with five deep-linkable panels: `/services#practical-ai`, `#analytics`, `#governance`, `#data-platforms`, `#secure-delivery` (the old `/services/<slug>` addresses redirect permanently)
+- AI readiness and training: `/ai-readiness`, with the training at `#training`; Home and the services page both lead to it
 - Bridgly: `/bridgly` redirects permanently to bridgly.ai; every Bridgly link opens bridgly.ai in a new tab
 - About
 - Contact, with the enquiry form
