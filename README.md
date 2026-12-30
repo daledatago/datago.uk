@@ -14,7 +14,7 @@ Pages:
 
 `/approach`, `/insights` and `/lab` were retired on 16 November 2026 and redirect to Home.
 
-All copy lives in `src/lib/strings.ts`; components carry no English of their own. Layout pieces live in `src/components/`. Search metadata, canonical URLs, JSON-LD and sitemap routes live in `src/lib/metadata.ts`. Demonstration copy and route metadata live in `src/app/demos/`.
+All copy lives in `src/lib/strings.ts`; components carry no English of their own. Layout pieces live in `src/components/`. Search metadata, canonical URLs, JSON-LD and sitemap routes live in `src/lib/metadata.ts`.
 
 ### Claims rules
 
@@ -52,21 +52,9 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-## Working demonstrations
+## Demonstrations
 
-Open `/demos` for the CITB assessment-authoring workspace, circular commercial-value calculator and conceptual enterprise delivery view. See the [buyer review guide](buyer-pack/README.txt) for individual links, suggested review steps and fallback materials. The packaged review files are in `buyer-pack/zips/`.
-
-All `/demos` routes use a separate buyer-review layout without the main website header or footer. The `/demos/citb-assessment` and `/demos/circular-economy` routes each use an opportunity-specific header without links to other demonstrations. The CITB workspace retains only its internal navigation for Overview, Create questions, Question bank, Review queue and Reporting. The general demonstration overview and enterprise-delivery routes retain the shared buyer-review navigation. Other site routes retain the normal website header and footer.
-
-The hub and its three views require no account. They are unlisted in the main website navigation and the sitemap, and their page metadata sets `noindex, nofollow`. They remain accessible to anyone with the URL; these settings do not provide access control. Legacy `/demos/assessment` and `/demos/assessment-authoring` links permanently redirect to `/demos/citb-assessment`; `/demos/circular-value` redirects to `/demos/circular-economy`.
-
-The assessment demonstration is an interactive mock application. It starts with twelve illustrative question records and includes a guided source-and-intent form, an action that loads three fixed draft records once per session, a searchable and filterable question bank, a human-review screen with a required reason and session history for authored examples, guarded return and approval actions, and lifecycle and item-performance reporting. The interface is responsive on mobile. State changes last for the current browser session and reset on reload.
-
-The source and intent controls are fixed for this walkthrough. Metadata-only examples cannot receive a review approval. Reporting separates session bank counts from a separate mock trial fixture. See [1 October review and acceptance](docs/citb-review-2026-10-01.md) for the local candidate changes and release boundary.
-
-The demonstration does not call a model, connect to Pearson, publish an item or use candidate data. The item-analysis values, people and operational measures are mock data. No item is approved CITB test content or released for live assessment use.
-
-The calculator updates locally from the selected assumptions. Neither demonstration calls a model or connects to a customer system. For the proposed customer-controlled architecture and its implementation requirements, see [enterprise deployment and security](docs/enterprise-deployment-and-security.md). For buyer positioning and next decisions, see [prototype positioning](docs/public-sector-prototype-positioning.md).
+The `/demos` pages were taken down on 30 December 2026 at the owner's request, and their addresses now return "not found". The code is in the git history before that date. The review material in `buyer-pack/` and `output/pdf/` is kept as a record, and its links to `/demos` no longer work.
 
 ## Validation
 
