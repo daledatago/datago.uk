@@ -38,7 +38,7 @@ export const SEARCH_KEYWORDS = [
   "Bridgly",
 ];
 
-const HOME_TITLE = "AI, built on trusted data.";
+const HOME_TITLE = "UK data and AI consultancy";
 
 export const PUBLIC_SEARCH_ROUTES: readonly SearchRoute[] = [
   {
@@ -52,7 +52,7 @@ export const PUBLIC_SEARCH_ROUTES: readonly SearchRoute[] = [
   },
   {
     path: "/services",
-    title: "What we do",
+    title: "Data and AI services",
     description:
       "Five kinds of work: practical AI applications, analytics and decision support, governance and assurance, data platforms and integration, and secure production delivery.",
     priority: 0.9,
@@ -62,7 +62,7 @@ export const PUBLIC_SEARCH_ROUTES: readonly SearchRoute[] = [
   },
   {
     path: "/ai-readiness",
-    title: "AI readiness assessment and training",
+    title: "AI readiness assessment for councils",
     description:
       "A light, fixed-price AI readiness assessment for councils and public bodies, led in person, followed by an introduction to AI for leaders and staff.",
     priority: 0.9,
@@ -72,7 +72,7 @@ export const PUBLIC_SEARCH_ROUTES: readonly SearchRoute[] = [
   },
   {
     path: "/about",
-    title: "About",
+    title: "About DataGo Ltd",
     description:
       "DataGo Ltd is a UK data and AI consultancy. It also builds Bridgly.",
     priority: 0.7,
