@@ -706,7 +706,6 @@ export const accessibilityPage = {
         "browsers other than Chromium, and real phones and tablets",
         "text enlarged to 200%, and Windows high-contrast mode",
         "the security check on the contact form, which Cloudflare Turnstile provides",
-        "the unlisted demonstration pages under /demos, which were built separately and are not covered by this statement",
       ],
     },
     {

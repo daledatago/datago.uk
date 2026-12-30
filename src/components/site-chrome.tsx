@@ -13,15 +13,6 @@ type SiteChromeProps = {
 
 export function SiteChrome({ children, header, footer, skipLabel }: SiteChromeProps) {
   const pathname = usePathname();
-  const isDemo = pathname === "/demos" || pathname.startsWith("/demos/");
-
-  if (isDemo) {
-    return (
-      <div className="demo-root" data-theme="light">
-        <main>{children}</main>
-      </div>
-    );
-  }
 
   return (
     <div className="site">

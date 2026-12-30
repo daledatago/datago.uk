@@ -113,7 +113,6 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
-/* Site typography sits on .site, so the unlisted /demos pages keep their own. */
 .site {
   font-family: var(--body);
   font-size: 17px;
@@ -498,12 +497,6 @@ img { max-width: 100%; }
 .form__check .hint { font-size: 14px; color: var(--muted); }
 .form__check b { font-weight: 600; font-size: 15px; }
 
-/* The unlisted /demos pages keep the look they were built with. */
-.demo-root { --foreground: #0f1115; --accent: #2f6f67; background: #f8f9fa; color: #0f1115; min-height: 100vh; color-scheme: light; }
-.demo-root a { text-decoration: none; }
-.demo-root a:focus-visible, .demo-root button:focus-visible { outline: 3px solid #1b6fef; outline-offset: 4px; }
-.demo-root .datago-mark__sq-1 { fill: var(--foreground); }
-.demo-root .datago-mark__sq-2 { fill: var(--accent); }
 .contact__aside h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
 .page-head > .shell + .shell { margin-top: 16px; }
 .form { align-content: start; align-self: start; }
